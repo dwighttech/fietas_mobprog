@@ -162,22 +162,13 @@ class NewsFeedCard extends StatelessWidget {
             ),
             const Divider(),
 
-            // Write a comment row (with Avatar)
+            // Write a comment row (User's own Avatar)
             Row(
               children: [
                 CircleAvatar(
                   radius: ScreenUtil().setSp(14),
                   backgroundColor: FB_LIGHT_PRIMARY,
-                  backgroundImage: profileImagePath != null
-                      ? AssetImage(profileImagePath!)
-                      : null,
-                  child: profileImagePath == null
-                      ? Icon(
-                          Icons.person,
-                          size: ScreenUtil().setSp(16),
-                          color: FB_DARK_PRIMARY,
-                        )
-                      : null,
+                  backgroundImage: const AssetImage('assets/images/avatar.jpg'),
                 ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(

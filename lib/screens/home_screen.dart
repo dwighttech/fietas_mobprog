@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
+import '../screens/notification_screen.dart';
 import '../widgets/custom_font.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -15,6 +16,12 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
+  final List<String> _appBarTitles = [
+    'Kwentuhan',
+    'Notifications',
+    'Profile',
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,10 +29,10 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
         title: CustomFont(
-          text: 'facebook',
+          text: _appBarTitles[_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
-          color: FB_PRIMARY,
-          fontFamily: 'Klavika',
+          color: _selectedIndex == 0 ? FB_PRIMARY : Colors.black,
+          fontFamily: _selectedIndex == 0 ? 'Klavika' : 'Frutiger',
           fontWeight: FontWeight.bold,
         ),
       ),
@@ -38,7 +45,8 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         children: const <Widget>[
           NewsFeedScreen(),
-          Center(child: Text('Notifications')),
+          NotificationScreen(),
+          Center(child: Text('Profile Screen')),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
@@ -53,6 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
     );
