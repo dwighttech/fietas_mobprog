@@ -1,8 +1,3 @@
-# Lab Activity 1: Discussion
-
-How I integrated the Image into newsfeed_card.dart and made it dynamic whether it has an image or not:
-To make the image area in NewsFeedCard dynamic, I added a boolean property (hasImage, defaulting to false) and an optional imagePath string parameter to the NewsFeedCard constructor. Inside the card's Column layout, I used a conditional if (hasImage) statement so that posts without images (hasImage: false) skip rendering the image container completely and leave no blank vertical space. When hasImage is true, the widget dynamically checks whether an imagePath asset is provided: if present, it renders the asset inside a rounded ClipRRect using Image.asset with double.infinity width and BoxFit.cover; otherwise, it falls back cleanly to a Placeholder widget. I applied the same conditional pattern to CircleAvatar with an optional profileImagePath so each post can dynamically show either a custom profile image or a default person icon.
-
 # Lab Activity 2: Discussion
 
 To manage the 10 posts and 20 notifications efficiently without duplicating large blocks of widget code, I organized the data into structured lists and rendered them dynamically using ListView.builder for the news feed and ListView.separated for the notifications screen. Instead of manually writing 10 separate NewsFeedCard widgets or 20 Notification items inside a static Column, the builder methods loop through the data lists and construct only the items currently visible on screen. This approach keeps the source files clean, makes adding or editing entries straightforward, and ensures smooth vertical scrolling across all items.
