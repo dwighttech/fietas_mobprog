@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -13,30 +13,32 @@ class NewsFeedScreen extends StatelessWidget {
       'numOfShares': 12,
       'date': 'December 4',
       'hasImage': true,
-      'imagePath': 'assets/images/post.jpg',
-      'profileImagePath': 'assets/images/avatar.jpg',
+      'imageUrl': 'assets/images/post.jpg',
+      'profileImageUrl': 'assets/images/avatar.jpg',
     },
     {
       'userName': 'Dwight Steven Fietas',
-      'postContent': 'Testing dynamic NewsFeedCard without an image.',
-      'numOfLikes': 102,
-      'numOfComments': 14,
-      'numOfShares': 3,
+      'postContent':
+          'Exploring Flutter network images and reusable PostCard widgets!',
+      'numOfLikes': 158,
+      'numOfComments': 21,
+      'numOfShares': 7,
       'date': 'December 3',
-      'hasImage': false,
-      'imagePath': null,
-      'profileImagePath': 'assets/images/avatar.jpg',
+      'hasImage': true,
+      'imageUrl': 'https://picsum.photos/id/237/600/400',
+      'profileImageUrl': 'assets/images/avatar.jpg',
     },
     {
       'userName': 'Rylle Fermell',
-      'postContent': 'Small steps every single day still move you forward. Trust your own pace.',
+      'postContent':
+          'Small steps every single day still move you forward. Trust your own pace.',
       'numOfLikes': 180,
       'numOfComments': 27,
       'numOfShares': 6,
       'date': 'December 2',
       'hasImage': false,
-      'imagePath': null,
-      'profileImagePath': 'assets/images/Rylle.jpg',
+      'imageUrl': '',
+      'profileImageUrl': 'assets/images/Rylle.jpg',
     },
     {
       'userName': 'Misty Hale',
@@ -46,19 +48,20 @@ class NewsFeedScreen extends StatelessWidget {
       'numOfShares': 19,
       'date': 'December 1',
       'hasImage': true,
-      'imagePath': 'assets/images/img1.jpg',
-      'profileImagePath': 'assets/images/Misty.jpg',
+      'imageUrl': 'assets/images/img1.jpg',
+      'profileImageUrl': 'assets/images/Misty.jpg',
     },
     {
       'userName': 'Drake West',
-      'postContent': 'Grateful for quiet mornings, good coffee, and people who make ordinary days feel lighter.',
+      'postContent':
+          'Grateful for quiet mornings, good coffee, and people who make ordinary days feel lighter.',
       'numOfLikes': 145,
       'numOfComments': 19,
       'numOfShares': 4,
       'date': 'November 30',
       'hasImage': false,
-      'imagePath': null,
-      'profileImagePath': 'assets/images/Drake.jpg',
+      'imageUrl': null,
+      'profileImageUrl': 'assets/images/Drake.jpg',
     },
     {
       'userName': 'Xavier Vex',
@@ -68,19 +71,20 @@ class NewsFeedScreen extends StatelessWidget {
       'numOfShares': 9,
       'date': 'November 29',
       'hasImage': true,
-      'imagePath': 'assets/images/img2.jpg',
-      'profileImagePath': 'assets/images/Xavier.jpg',
+      'imageUrl': 'assets/images/img2.jpg',
+      'profileImageUrl': 'assets/images/Xavier.jpg',
     },
     {
       'userName': 'Ford Connor',
-      'postContent': 'Not everything has to be figured out tonight. Rest, reset, and try again tomorrow.',
+      'postContent':
+          'Not everything has to be figured out tonight. Rest, reset, and try again tomorrow.',
       'numOfLikes': 98,
       'numOfComments': 11,
       'numOfShares': 2,
       'date': 'November 28',
       'hasImage': false,
-      'imagePath': null,
-      'profileImagePath': 'assets/images/Ford.jpg',
+      'imageUrl': '',
+      'profileImageUrl': '', // Demonstrates empty profileImageUrl fallback
     },
     {
       'userName': 'Zen Lewis',
@@ -90,19 +94,20 @@ class NewsFeedScreen extends StatelessWidget {
       'numOfShares': 15,
       'date': 'November 27',
       'hasImage': true,
-      'imagePath': 'assets/images/img3.jpg',
-      'profileImagePath': 'assets/images/Zen.jpg',
+      'imageUrl': 'assets/images/img3.jpg',
+      'profileImageUrl': 'assets/images/Zen.jpg',
     },
     {
       'userName': 'Nate Waltz',
-      'postContent': 'Collecting simple moments over loud milestones. Life feels better when you stay present.',
+      'postContent':
+          'Collecting simple moments over loud milestones. Life feels better when you stay present.',
       'numOfLikes': 134,
       'numOfComments': 16,
       'numOfShares': 5,
       'date': 'November 26',
       'hasImage': false,
-      'imagePath': null,
-      'profileImagePath': 'assets/images/Nate.jpg',
+      'imageUrl': null,
+      'profileImageUrl': 'assets/images/Nate.jpg',
     },
     {
       'userName': 'Red Wisley',
@@ -112,8 +117,8 @@ class NewsFeedScreen extends StatelessWidget {
       'numOfShares': 24,
       'date': 'November 25',
       'hasImage': true,
-      'imagePath': 'assets/images/img4.jpg',
-      'profileImagePath': 'assets/images/Red.jpg',
+      'imageUrl': 'assets/images/img4.jpg',
+      'profileImageUrl': 'assets/images/Red.jpg',
     },
   ];
 
@@ -123,7 +128,7 @@ class NewsFeedScreen extends StatelessWidget {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return NewsFeedCard(
+        return PostCard(
           userName: post['userName'] as String,
           postContent: post['postContent'] as String,
           numOfLikes: post['numOfLikes'] as int,
@@ -131,8 +136,8 @@ class NewsFeedScreen extends StatelessWidget {
           numOfShares: post['numOfShares'] as int,
           date: post['date'] as String,
           hasImage: post['hasImage'] as bool,
-          imagePath: post['imagePath'] as String?,
-          profileImagePath: post['profileImagePath'] as String?,
+          imageUrl: post['imageUrl'] as String?,
+          profileImageUrl: post['profileImageUrl'] as String?,
         );
       },
     );

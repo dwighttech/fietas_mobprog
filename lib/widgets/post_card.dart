@@ -3,32 +3,49 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_font.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int numOfLikes;
   final bool hasImage;
-  final String? imagePath;
-  final String? profileImagePath;
+  final String? imageUrl;
+  final String? profileImageUrl;
   final int numOfComments;
   final int numOfShares;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
     required this.date,
     this.numOfLikes = 0,
     this.hasImage = false,
-    this.imagePath,
-    this.profileImagePath,
+    this.imageUrl,
+    this.profileImageUrl,
     this.numOfComments = 42,
     this.numOfShares = 5,
   });
 
+  bool _isNetworkPath(String path) {
+    return path.startsWith('http://') || path.startsWith('https://');
+  }
+
   @override
   Widget build(BuildContext context) {
+    final hasValidProfile =
+        profileImageUrl != null && profileImageUrl!.trim().isNotEmpty;
+    final hasValidPostImage =
+        imageUrl != null && imageUrl!.trim().isNotEmpty;
+    final shouldShowImageBox = hasImage || hasValidPostImage;
+
+    ImageProvider? avatarProvider;
+    if (hasValidProfile) {
+      avatarProvider = _isNetworkPath(profileImageUrl!)
+          ? NetworkImage(profileImageUrl!)
+          : AssetImage(profileImageUrl!) as ImageProvider;
+    }
+
     return Card(
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
       child: Padding(
@@ -36,17 +53,15 @@ class NewsFeedCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header Row (Enhancement 2: Profile Avatar)
+            // Header Row (Profile Avatar with Asset/Network + Fallback)
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 CircleAvatar(
                   radius: ScreenUtil().setSp(18),
                   backgroundColor: FB_LIGHT_PRIMARY,
-                  backgroundImage: profileImagePath != null
-                      ? AssetImage(profileImagePath!)
-                      : null,
-                  child: profileImagePath == null
+                  backgroundImage: avatarProvider,
+                  child: !hasValidProfile
                       ? const Icon(Icons.person, color: FB_DARK_PRIMARY)
                       : null,
                 ),
@@ -93,17 +108,34 @@ class NewsFeedCard extends StatelessWidget {
             ),
             SizedBox(height: ScreenUtil().setHeight(8)),
 
-            // Enhancement 1: Dynamic Post Image
-            if (hasImage)
+            // Dynamic Post Image (Asset or Network + Placeholder Fallback)
+            if (shouldShowImageBox)
               ClipRRect(
                 borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
-                child: imagePath != null
-                    ? Image.asset(
-                        imagePath!,
-                        width: double.infinity,
-                        height: ScreenUtil().setHeight(200),
-                        fit: BoxFit.cover,
-                      )
+                child: hasValidPostImage
+                    ? (_isNetworkPath(imageUrl!)
+                        ? Image.network(
+                            imageUrl!,
+                            width: double.infinity,
+                            height: ScreenUtil().setHeight(200),
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) =>
+                                SizedBox(
+                              height: ScreenUtil().setHeight(200),
+                              child: const Placeholder(),
+                            ),
+                          )
+                        : Image.asset(
+                            imageUrl!,
+                            width: double.infinity,
+                            height: ScreenUtil().setHeight(200),
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) =>
+                                SizedBox(
+                              height: ScreenUtil().setHeight(200),
+                              child: const Placeholder(),
+                            ),
+                          ))
                     : SizedBox(
                         height: ScreenUtil().setHeight(200),
                         child: const Placeholder(),
@@ -139,7 +171,7 @@ class NewsFeedCard extends StatelessWidget {
             ),
             const Divider(),
 
-            // Enhancement 3: Widget-based Like, Comment, and Share Actions
+            // Action Buttons Row
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
@@ -162,7 +194,7 @@ class NewsFeedCard extends StatelessWidget {
             ),
             const Divider(),
 
-            // Write a comment row (User's own Avatar)
+            // Write a comment row
             Row(
               children: [
                 CircleAvatar(

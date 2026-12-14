@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'screens/home_screen.dart';
 import 'screens/newsfeed_screen.dart';
 import 'screens/notification_screen.dart';
+import 'screens/profile_screen.dart';
 
 void main() => runApp(const FietasFacebook());
 
@@ -23,6 +24,7 @@ class FietasFacebook extends StatelessWidget {
           routes: {
             '/newsfeed': (context) => const NewsFeedScreen(),
             '/notifications': (context) => const NotificationScreen(),
+            '/profile': (context) => const ProfileScreen(),
             '/home': (context) => const HomeScreen(),
           },
         );
